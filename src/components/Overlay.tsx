@@ -17,7 +17,7 @@ export default function Overlay() {
     return (
         <div className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-center items-center mix-blend-difference text-white">
             <motion.div style={{ opacity: opacity1, y: y1 }} className="absolute text-center w-full px-10">
-                <h1 className="text-[clamp(2.5rem,7vw,6.5rem)] font-bold tracking-tighter leading-[0.9] mb-4 uppercase">
+                <h1 className="text-[clamp(1.5rem,4vw,3rem)] font-bold tracking-tighter leading-none mb-4 uppercase whitespace-nowrap">
                     Dev Singh Chauhan
                 </h1>
                 <p className="text-xs md:text-lg mt-2 font-light tracking-[0.4em] uppercase text-blue-500/80">
