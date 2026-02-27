@@ -1,16 +1,13 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 
 export default function Projects() {
     const targetRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: targetRef,
-    });
-
-    const x = useTransform(scrollYProgress, [0, 1], ["1%", "-65%"]);
+    const isInView = useInView(targetRef, { amount: 0.3 });
+    const [activeIndex, setActiveIndex] = useState(0);
 
     const projects = [
         {
@@ -47,17 +44,37 @@ export default function Projects() {
         },
     ];
 
+    useEffect(() => {
+        if (isInView) {
+            const interval = setInterval(() => {
+                setActiveIndex((prev) => (prev + 1) % (projects.length + 1));
+            }, 1000);
+            return () => clearInterval(interval);
+        }
+    }, [isInView, projects.length]);
+
+    // Each step is roughly -410px to -500px depending on card width + gap
+    // Using percentage for better responsiveness
+    const xOffset = -activeIndex * 20; // 5 items total (Intro + 4 projects), 20% each
+
     return (
         <section ref={targetRef} className="relative h-[250vh] md:h-[300vh] bg-[#0a0a0a]">
             <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-                <motion.div style={{ x }} className="flex gap-6 md:gap-12 px-6 md:px-10">
+                <motion.div
+                    animate={{ x: `${xOffset}%` }}
+                    transition={{ type: "spring", stiffness: 50, damping: 20 }}
+                    className="flex gap-6 md:gap-12 px-6 md:px-20 lg:px-40"
+                >
+                    {/* Intro Card */}
                     <div className="flex flex-col justify-center min-w-[300px] md:min-w-[400px]">
                         <h3 className="text-style text-4xl md:text-5xl text-white font-bold tracking-tighter mb-4">Selected Work</h3>
                         <p className="text-white/40 text-base md:text-lg max-w-sm">
                             A selection of my most recent AI and Data Science projects.
-                            <span className="block mt-4 text-[10px] md:text-xs uppercase tracking-widest text-blue-500 font-bold">Scroll to explore &rarr;</span>
+                            <span className="block mt-4 text-[10px] md:text-xs uppercase tracking-widest text-blue-500 font-bold">Auto-rolling every second &rarr;</span>
                         </p>
                     </div>
+
+                    {/* Project Cards */}
                     {projects.map((p) => (
                         <ProjectCard project={p} key={p.id} />
                     ))}
@@ -75,10 +92,12 @@ function ProjectCard({ project }: { project: any }) {
         >
             <a href={project.link} target="_blank" rel="noopener noreferrer" className="block h-full">
                 <div className="relative h-[60%] md:h-[65%] w-full overflow-hidden">
-                    <img
+                    <Image
                         src={project.img}
                         alt={project.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[50%] group-hover:grayscale-0"
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[50%] group-hover:grayscale-0"
+                        sizes="(max-width: 768px) 320px, 450px"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60" />
                 </div>

@@ -19,8 +19,8 @@ export default function Achievements() {
     ];
 
     return (
-        <section id="achievements" className="relative z-20 bg-[#0a0a0a] py-20 md:py-32 px-6 md:px-10">
-            <div className="max-w-7xl mx-auto border-t border-white/5 pt-20 md:pt-32">
+        <section id="achievements" className="relative z-20 bg-[#0a0a0a] py-16 md:py-24 px-6 md:px-10">
+            <div className="max-w-7xl mx-auto border-t border-white/5 pt-16 md:pt-24">
                 <motion.h3
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}

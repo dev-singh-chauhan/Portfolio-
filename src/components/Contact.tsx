@@ -1,6 +1,6 @@
 export default function Contact() {
     return (
-        <section id="contact" className="relative z-20 bg-[#0a0a0a] py-20 md:py-32 px-6 md:px-10 border-t border-white/5">
+        <section id="contact" className="relative z-20 bg-[#0a0a0a] py-16 md:py-24 px-6 md:px-10 border-t border-white/5">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 md:gap-20">
                 <div className="max-w-2xl">
                     <h3 className="text-[clamp(2.5rem,8vw,6rem)] md:text-8xl text-white font-bold tracking-tighter mb-6 md:mb-8 leading-none uppercase">
@@ -43,7 +43,7 @@ export default function Contact() {
                 </div>
             </div>
 
-            <footer className="max-w-7xl mx-auto mt-32 md:mt-60 pt-10 border-t border-white/5 text-center flex flex-col md:flex-row justify-between text-white/20 text-[10px] md:text-sm uppercase tracking-widest font-bold pb-10 md:pb-20 gap-4">
+            <footer className="max-w-7xl mx-auto mt-20 md:mt-32 pt-10 border-t border-white/5 text-center flex flex-col md:flex-row justify-between text-white/20 text-[10px] md:text-sm uppercase tracking-widest font-bold pb-10 md:pb-20 gap-4">
                 <p>&copy; 2026 Dev Singh Chauhan</p>
                 <p>Built with AI & Passion</p>
             </footer>

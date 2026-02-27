@@ -19,7 +19,7 @@ export default function Skills() {
     ];
 
     return (
-        <section id="skills" className="relative z-20 bg-[#0a0a0a] py-20 md:py-32 px-6 md:px-10 overflow-hidden">
+        <section id="skills" className="relative z-20 bg-[#0a0a0a] py-16 md:py-24 px-6 md:px-10 overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
